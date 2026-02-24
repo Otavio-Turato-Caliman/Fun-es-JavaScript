@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trabalhando funções</title>
+</head>
+
+<body>
+    <h2>Calcular Média</h2>
+
+    <input type="text" id="numeros" placeholder="Digite os números separados por vírgula">
+    <br><br>
+
+    <button onclick="mostrarMedia()">Calcular Média</button>
+
+    <p id="resultadoMedia"></p>
+
+    <script>
+
+        function calcularMedia(numeros) {
+            let soma = 0;
+            for (let i = 0; i < numeros.length; i++) {
+                soma += numeros[i];
+            }
+            return soma / numeros.length;
+        }
+
+        function mostrarMedia() {
+            let entrada = document.getElementById("numeros").value;
+            let numeros = entrada.split(",").map(Number);
+
+            if (numeros.some(isNaN) || numeros.length === 0) {
+                document.getElementById("resultadoMedia").innerText =
+                    "Por favor, digite números válidos separados por vírgula.";
+                return;
+            }
+
+            let resultado = calcularMedia(numeros);
+
+            document.getElementById("resultadoMedia").innerText =
+                "Média: " + resultado.toFixed(2);
+        }
+    </script>
+</body>
+</html>

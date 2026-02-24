@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trabalhando funções</title>
+</head>
+
+<body>
+    <h2>Filtrar Números Pares</h2>
+
+    <input type="text" id="numeros" placeholder="Digite os números separados por vírgula">
+    <br><br>
+
+    <button onclick="mostrarPares()">Filtrar Pares</button>
+
+    <p id="resultadoPares"></p>
+
+    <script>
+
+        function filtrarPares(numeros) {
+            let pares = [];
+            for (let i = 0; i < numeros.length; i++) {
+                if (numeros[i] % 2 === 0) {
+                    pares.push(numeros[i]);
+                }
+            }
+            return pares;
+        }
+
+        function mostrarPares() {
+            let entrada = document.getElementById("numeros").value;
+            let numeros = entrada.split(",").map(Number);
+
+            if (numeros.some(isNaN) || numeros.length === 0) {
+                document.getElementById("resultadoPares").innerText =
+                    "Por favor, digite números válidos separados por vírgula.";
+                return;
+            }
+
+            let resultado = filtrarPares(numeros);
+
+            document.getElementById("resultadoPares").innerText =
+                "Números pares: " + resultado.join(", ");
+        }
+    </script>
+</body>
+</html>

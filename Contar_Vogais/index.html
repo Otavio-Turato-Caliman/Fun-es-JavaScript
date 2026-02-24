@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contador de Vogais</title>
+</head>
+<body>
+
+    <h2>Contador de Vogais</h2>
+    
+    <input type="text" id="texto" placeholder="Digite aqui">
+    <button onclick="contar()">Contar</button>
+    
+    <p>Vogais: <span id="resultado">0</span></p>
+
+<script>
+function contarVogais(texto) {
+    const vogais = 'aeiouáéíóú';
+    let total = 0;
+    
+    for (let letra of texto.toLowerCase()) {
+        if (vogais.includes(letra)) {
+            total++;
+        }
+    }
+    
+    return total;
+}
+
+function contar() {
+    const texto = document.getElementById('texto').value;
+    const qtd = contarVogais(texto);
+    document.getElementById('resultado').textContent = qtd;
+}
+</script>
+
+</body>
+</html>
